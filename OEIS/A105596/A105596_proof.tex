@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A proof of the conjecture in OEIS A105596}
+\author{Daehyeon Jeong}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{The conjecture}
+
+
+\section{Definitions}
+
+Let $b(k) = \mathrm{A105595}(k)$ for $k \ge 0$ and
+\[
+  c(m) = \sum_{k=0}^{m} (-1)^{k} \, b(k) \, b(m-k) \quad (m \ge 0).
+\]
+By definition, $\mathrm{A105596}(n) = c(2n)$.
+
+\section{A lemma}
+
+\begin{lemma}\label{lem:odd}
+For all $k \ge 0$, $b(k)$ is odd.
+\end{lemma}
+
+
+
+\section{The theorems}
+
+\begin{theorem}
+For all $n \ge 0$, $c(2n+1) = 0$.
+\end{theorem}
+
+\begin{proof}
+Let $m = 2n+1$, so $m$ is odd. Then
+\[
+  (-1)^{k}(-1)^{m-k} = -1 \qquad \text{for all } 0 \le k \le m
+\]
+and
+\[
+  b(k)\,b(m-k) = b(m-k)\,b(k) \qquad \text{for all } 0 \le k \le m,
+\]
+so the $k$-th and $(m-k)$-th terms add up to $0$. Moreover, the number of integers from $0$ to $m$ is even, so there is no $k$ with $k = m-k$. Hence
+\[
+  c(2n+1) = 0. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}
+For all $n \ge 0$, $c(2n) \equiv 1 \pmod{4}$.
+\end{theorem}
+
+\begin{proof}
+Let $m = 2n$, so $m$ is even. Then
+\[
+  (-1)^{k}(-1)^{m-k} = 1 \qquad \text{for all } 0 \le k \le m
+\]
+and
+\[
+  b(k)\,b(m-k) = b(m-k)\,b(k) \qquad \text{for all } 0 \le k \le m.
+\]
+Therefore
+\[
+  c(2n) = 2 \sum_{k=0}^{n-1} (-1)^{k}\, b(k)\, b(m-k) + (-1)^{n}\, b(n)^{2}.
+\]
+By Lemma~\ref{lem:odd}, $b(k) \equiv 1 \pmod{2}$ for all $k \ge 0$, so
+\[
+  b(k)^{2} \equiv 1 \pmod{4}.
+\]
+Also, for all $k, l \ge 0$, if $b(k) = 2s+1$ and $b(l) = 2t+1$, then
+\[
+  2\,b(k)\,b(l) = 8st + 4(s+t) + 2, \quad \text{so} \quad 2\,b(k)\,b(l) \equiv 2 \pmod{4}.
+\]
+Thus
+\[
+  c(2n) \equiv 2n + (-1)^{n} \equiv
+  \begin{cases}
+    2 - 1 \equiv 1 & \text{if } n \text{ is odd}, \\
+    0 + 1 \equiv 1 & \text{if } n \text{ is even}.
+  \end{cases} \pmod{4}
+\]
+\qedhere
+\end{proof}
+
+
+\section{Formal verification and use of AI}
+
+
+\begin{thebibliography}{9}
+\bibitem{A105595} OEIS Foundation Inc., Sequence A105595, \url{https://oeis.org/A105595}.
+\bibitem{A105596} OEIS Foundation Inc., Sequence A105596, \url{https://oeis.org/A105596}.
+\end{thebibliography}
+
+\end{document}
